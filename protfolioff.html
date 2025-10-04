@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roaa Mohamed Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #222;
+      --card: #f9f9f9;
+      --primary: #0077b6;
+      --secondary: #0096c7;
+    }
+    .dark {
+      --bg: #121212;
+      --text: #f1f1f1;
+      --card: #1e1e1e;
+      --primary: #90e0ef;
+      --secondary: #48cae4;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.5s, color 0.5s;
+    }
+    header {
+      text-align: center;
+      padding: 50px 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+    }
+    header img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid white;
+      object-fit: cover;
+      margin-bottom: 20px;
+    }
+    nav {
+      text-align: center;
+      background: var(--primary);
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: white;
+      margin: 0 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+      position: relative;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -3px;
+      left: 0;
+      background: #ffdd00;
+      transition: width 0.3s;
+    }
+    nav a:hover::after {
+      width: 100%;
+    }
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+      border-bottom: 2px solid #ddd;
+    }
+    section:nth-child(even) {
+      background: #f8f9fa;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 2em;
+      color: var(--primary);
+      position: relative;
+    }
+    h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 3px;
+      background: var(--secondary);
+      margin: 8px auto 20px;
+      border-radius: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.6s ease-out;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: var(--secondary);
+      color: white;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: var(--primary);
+    }
+    #popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+    #popup img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #000;
+    }
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin: 20px 0;
+      padding-left: 40px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+    .timeline-item {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -32px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      background: var(--primary);
+      border-radius: 50%;
+      border: 3px solid white;
+    }
+    .timeline-item h3 {
+      margin: 0;
+      color: var(--primary);
+    }
+    .timeline-item span {
+      font-size: 0.9em;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="profile.png" alt="Roaa Mohamed">
+    <h1>Roaa Mohamed</h1>
+    <p>Engineer specialized in Electronics, Networking, and Security</p>
+    <button onclick="toggleMode()">🌙 Toggle Dark/Light</button>
+    <a href="Roaa_CV.pdf" download><button>📥 Download CV</button></a>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      My name is Roaa Mohamed, an Electronics and Communication Engineer with a deep interest in Networking
+      and Cybersecurity. I have practical experience in circuit design, network simulation, and testing infrastructures,
+      and I enjoy working on projects related to network configuration, monitoring, and securing systems.
+      I am motivated to develop advanced skills in network infrastructure and security protocols, and I aim to apply
+      my technical knowledge, problem-solving mindset, and analytical skills to contribute effectively in professional
+      environments.
+    </p>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Helwan University – Electronics & Communication</h3>
+        <span>2023 – 2027</span>
+      </div>
+      <div class="timeline-item">
+        <h3>Fortinet Cybersecurity – Digital Egypt Pioneers Initiative</h3>
+        <span>May 2025 – Dec 2025</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <h3>Technical Skills</h3>
+    <ul>
+      <li>Cybersecurity: Secure communication, encryption, VPN, firewall, policies</li>
+      <li>Networking: Subnetting, VLANs, routing & switching, IPv4/IPv6 config (CCNA)</li>
+      <li>Tools: Cisco Packet Tracer, Wireshark, MATLAB, Proteus, Python</li>
+      <li>Electronics: Op-amp circuits, PWM controllers, digital IC design</li>
+      <li>System Design: Requirement analysis, architecture, validation</li>
+    </ul>
+    <h3>Soft Skills</h3>
+    <ul>
+      <li>Problem-solving & analytical thinking</li>
+      <li>Team collaboration & communication</li>
+      <li>Time management & multitasking</li>
+    </ul>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>IT-Application Developer Intern – Heidelberg Materials</h3>
+      </div>
+      <div class="timeline-item">
+        <h3>Cloud Architecture Training – ITI</h3>
+      </div>
+      <div class="timeline-item">
+        <h3>Network Infrastructure Training – NTI</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="grid">
+      <div class="card" onclick="openPopup('project1.png')">
+        <img src="project1.png" alt="Project 1">
+        <h3>Enterprise Network Design and Security</h3>
+        <p>Designed an enterprise network in Cisco Packet Tracer with VLANs, OSPF, ACLs, VPN, Syslog & NTP.</p>
+      </div>
+      <div class="card" onclick="openPopup('project2.png')">
+        <img src="project2.png" alt="Project 2">
+        <h3>AAA Authentication</h3>
+        <p>Configured AAA for console & VTY access with user-based authentication for enhanced security.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="grid">
+      <div class="card" onclick="openPopup('cert1.png')"><img src="cert1.png" alt="Certificate 1"></div>
+      <div class="card" onclick="openPopup('cert2.png')"><img src="cert2.png" alt="Certificate 2"></div>
+      <div class="card" onclick="openPopup('cert3.png')"><img src="cert3.png" alt="Certificate 3"></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <p>📞 01112325744</p>
+    <p>📧 roaamohamed1412@gmail.com</p>
+    <p>🔗 <a href="https://www.linkedin.com/in/roaa-mohamed" target="_blank">LinkedIn</a></p>
+  </section>
+
+  <div id="popup" onclick="closePopup()">
+    <img src="" id="popupImg">
+  </div>
+
+  <script>
+    function toggleMode(){
+      document.body.classList.toggle('dark');
+    }
+    function openPopup(src){
+      document.getElementById('popup').style.display = 'flex';
+      document.getElementById('popupImg').src = src;
+    }
+    function closePopup(){
+      document.getElementById('popup').style.display = 'none';
+    }
+    window.addEventListener('scroll', () => {
+      document.querySelectorAll('.card').forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 50){
+          card.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
